@@ -1,6 +1,6 @@
 /* Offline copy. The page is fetched fresh whenever the phone is online, so each update arrives on the next launch. */
-const APP = 'pocketdraft-9b398bdf26d9';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './fonts/barlow-semi-condensed-latin-400-normal.woff2', './fonts/barlow-semi-condensed-latin-500-normal.woff2', './fonts/barlow-semi-condensed-latin-600-normal.woff2'];
+const APP = 'pocketdraft-2027-01-02-pdf';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './fonts/barlow-semi-condensed-latin-400-normal.woff2', './fonts/barlow-semi-condensed-latin-500-normal.woff2', './fonts/barlow-semi-condensed-latin-600-normal.woff2', './lib/pdf.min.js', './lib/pdf.worker.min.js', './lib/pdf-lib.min.js'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 
